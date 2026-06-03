@@ -1,0 +1,1226 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>コストコ再販店向け 仕入・売価・利益管理システム</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      --ink: #152026;
+      --muted: #5d6a73;
+      --subtle: #edf2f4;
+      --line: #d9e2e7;
+      --paper: #f7f9fa;
+      --white: #ffffff;
+      --green: #14845c;
+      --green-dark: #0d513d;
+      --blue: #21628f;
+      --orange: #d26f2b;
+      --red: #b84c42;
+      --slate: #354752;
+      --shadow: 0 22px 60px rgba(21, 32, 38, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", "YuGothic", "Noto Sans JP", sans-serif;
+      line-height: 1.7;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    .hero {
+      min-height: 760px;
+      color: var(--white);
+      background:
+        linear-gradient(90deg, rgba(6, 20, 25, 0.86) 0%, rgba(6, 20, 25, 0.62) 47%, rgba(6, 20, 25, 0.1) 100%),
+        url("assets/retail-store-operations.png") center / cover no-repeat;
+    }
+
+    .hero-inner,
+    .section-inner {
+      width: min(1160px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .hero-inner {
+      display: grid;
+      align-content: center;
+      min-height: 760px;
+      padding: 44px 0 72px;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: center;
+      width: min(1160px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 22px 0;
+      color: var(--white);
+    }
+
+    .brand {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding: 7px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #6fe3a8;
+    }
+
+    h1 {
+      max-width: 820px;
+      font-size: 58px;
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .hero-lead {
+      max-width: 720px;
+      margin-top: 22px;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 19px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 34px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border-radius: 8px;
+      background: var(--green);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .button.secondary {
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.13);
+    }
+
+    .hero-proof {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      max-width: 920px;
+      margin-top: 48px;
+    }
+
+    .proof {
+      padding: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+    }
+
+    .proof strong {
+      display: block;
+      font-size: 22px;
+      line-height: 1.2;
+    }
+
+    .proof span {
+      display: block;
+      margin-top: 6px;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .band {
+      padding: 78px 0;
+      background: var(--white);
+    }
+
+    .band.alt {
+      background: var(--paper);
+    }
+
+    .band.dark {
+      color: var(--white);
+      background: #14242d;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 28px;
+      align-items: end;
+      margin-bottom: 32px;
+    }
+
+    h2 {
+      max-width: 720px;
+      font-size: 36px;
+      line-height: 1.22;
+      letter-spacing: 0;
+    }
+
+    .section-note {
+      max-width: 440px;
+      color: var(--muted);
+      font-size: 15px;
+      text-align: right;
+    }
+
+    .dark .section-note {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1.03fr 0.97fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .photo {
+      overflow: hidden;
+      border-radius: 8px;
+      background: var(--subtle);
+      box-shadow: var(--shadow);
+    }
+
+    .photo img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .kicker {
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .large-copy {
+      margin-top: 10px;
+      font-size: 30px;
+      font-weight: 900;
+      line-height: 1.26;
+      letter-spacing: 0;
+    }
+
+    .body-copy {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .pain-grid,
+    .feature-grid,
+    .roadmap-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .pain-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .feature-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .roadmap-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+      overflow: hidden;
+    }
+
+    .card-body {
+      padding: 18px;
+    }
+
+    .card h3 {
+      font-size: 19px;
+      line-height: 1.35;
+      letter-spacing: 0;
+    }
+
+    .card p {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .card img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .badge {
+      display: inline-flex;
+      margin-bottom: 10px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: #eaf5f0;
+      color: var(--green-dark);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .workflow {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .workflow-step {
+      min-height: 178px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+    }
+
+    .step-num {
+      display: inline-grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      margin-bottom: 12px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: var(--white);
+      font-weight: 900;
+      font-size: 13px;
+    }
+
+    .workflow-step:nth-child(2) .step-num,
+    .workflow-step:nth-child(5) .step-num {
+      background: var(--green);
+    }
+
+    .workflow-step:nth-child(3) .step-num {
+      background: var(--orange);
+    }
+
+    .workflow-step:nth-child(4) .step-num {
+      background: var(--slate);
+    }
+
+    .workflow-step strong {
+      display: block;
+      min-height: 48px;
+      font-size: 16px;
+      line-height: 1.35;
+    }
+
+    .workflow-step span {
+      display: block;
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .system-map {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .system-visual {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+    }
+
+    .system-visual img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .check-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .check {
+      display: grid;
+      grid-template-columns: 30px 1fr;
+      gap: 12px;
+      align-items: start;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .check::before {
+      content: "";
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: inset 0 0 0 6px #d9f0e6;
+    }
+
+    .price-tool {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .tool-panel {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+    }
+
+    .tool-panel h3 {
+      font-size: 20px;
+      line-height: 1.35;
+    }
+
+    .form {
+      display: grid;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    label {
+      display: grid;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    input,
+    select {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      color: var(--ink);
+      background: var(--white);
+      border: 1px solid #b8c7cf;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 16px;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      height: 100%;
+    }
+
+    .metric {
+      min-height: 168px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+    }
+
+    .metric span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .metric strong {
+      display: block;
+      margin-top: 12px;
+      font-size: 42px;
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .metric small {
+      display: block;
+      margin-top: 13px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .fifo-layout {
+      display: grid;
+      grid-template-columns: 1fr 160px 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .table-card {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+    }
+
+    .table-card h3 {
+      margin-bottom: 14px;
+      font-size: 19px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 76px 1fr 88px;
+      gap: 10px;
+      padding: 11px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .row:first-of-type {
+      border-top: 0;
+    }
+
+    .fifo-center {
+      display: grid;
+      place-items: center;
+      min-height: 220px;
+      border-radius: 8px;
+      background: #e7f3ee;
+      color: var(--green-dark);
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .fifo-center span {
+      display: block;
+      max-width: 110px;
+      font-size: 15px;
+      line-height: 1.35;
+    }
+
+    .ai-panel {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .ai-panel .photo {
+      box-shadow: none;
+    }
+
+    .demand-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .tag {
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: #e9f2f5;
+      color: var(--slate);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .dark .tag {
+      background: rgba(255, 255, 255, 0.14);
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .roadmap-item {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+    }
+
+    .roadmap-item strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    .roadmap-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .deliverables {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .deliverable {
+      min-height: 142px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+    }
+
+    .deliverable strong {
+      display: block;
+      font-size: 17px;
+    }
+
+    .deliverable p {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .cta {
+      padding: 76px 0;
+      color: var(--white);
+      background:
+        linear-gradient(90deg, rgba(12, 33, 39, 0.88), rgba(12, 33, 39, 0.7)),
+        url("assets/profit-dashboard-review.png") center / cover no-repeat;
+    }
+
+    .cta h2 {
+      max-width: 840px;
+    }
+
+    .cta p {
+      max-width: 720px;
+      margin-top: 16px;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 17px;
+    }
+
+    footer {
+      padding: 26px 0;
+      background: #101a20;
+      color: rgba(255, 255, 255, 0.64);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    @media (max-width: 1080px) {
+      h1 {
+        font-size: 46px;
+      }
+
+      .hero,
+      .hero-inner {
+        min-height: 700px;
+      }
+
+      .hero-proof,
+      .pain-grid,
+      .feature-grid,
+      .roadmap-grid,
+      .workflow {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .split,
+      .system-map,
+      .ai-panel,
+      .price-tool,
+      .fifo-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .fifo-center {
+        min-height: 86px;
+      }
+
+      .fifo-center span {
+        max-width: none;
+      }
+
+      .section-head {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .section-note {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .hero {
+        min-height: auto;
+        background-position: 60% center;
+      }
+
+      .hero-inner {
+        min-height: auto;
+        padding: 74px 0 46px;
+      }
+
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      h1 {
+        font-size: 34px;
+      }
+
+      h2 {
+        font-size: 27px;
+      }
+
+      .large-copy {
+        font-size: 24px;
+      }
+
+      .hero-lead {
+        font-size: 16px;
+      }
+
+      .hero-proof,
+      .pain-grid,
+      .feature-grid,
+      .roadmap-grid,
+      .workflow,
+      .metrics,
+      .deliverables {
+        grid-template-columns: 1fr;
+      }
+
+      .band {
+        padding: 48px 0;
+      }
+
+      .metric {
+        min-height: 132px;
+      }
+
+      .metric strong {
+        font-size: 36px;
+      }
+    }
+
+    @media print {
+      .nav,
+      .hero-actions {
+        display: none;
+      }
+
+      .hero,
+      .cta {
+        color: var(--ink);
+        background: var(--white);
+      }
+
+      .band,
+      .cta {
+        padding: 36px 0;
+      }
+
+      .photo,
+      .card {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav" aria-label="ページ内ナビゲーション">
+      <div class="brand">Retail Profit Automation</div>
+      <div class="nav-links">
+        <a href="#workflow">業務フロー</a>
+        <a href="#price">売価提案</a>
+        <a href="#fifo">利益計算</a>
+        <a href="#ai">AI仕入</a>
+        <a href="#build">開発範囲</a>
+      </div>
+    </nav>
+    <div class="hero-inner">
+      <div class="eyebrow">コストコ再販店・小分け販売向け</div>
+      <h1>仕入れた瞬間から、明日買うものまで自動で見える店舗管理システム</h1>
+      <p class="hero-lead">
+        OCRレシート読取、ロット別原価、小分けSKU、売価提案、値札印刷、POS販売数、地域イベント予測をひとつにつなぎ、毎日の仕入判断と利益確認を速くします。
+      </p>
+      <div class="hero-actions">
+        <a class="button" href="#build">初期開発の範囲を見る</a>
+        <a class="button secondary" href="#workflow">導入後の流れを見る</a>
+      </div>
+      <div class="hero-proof">
+        <div class="proof">
+          <strong>OCR読取</strong>
+          <span>レシートを機器で連続読取し、明細入力を減らす。</span>
+        </div>
+        <div class="proof">
+          <strong>売価</strong>
+          <span>利益率を守ったうえで、売れやすい価格を提案。</span>
+        </div>
+        <div class="proof">
+          <strong>利益</strong>
+          <span>仕入値と売値が日々変わってもロット単位で粗利確認。</span>
+        </div>
+        <div class="proof">
+          <strong>発注</strong>
+          <span>在庫、販売数、地域需要から翌日の仕入リストを作る。</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="band">
+      <div class="section-inner">
+        <div class="section-head">
+          <h2>今の手作業を、店長が毎日使える仕組みに変える</h2>
+          <p class="section-note">経理だけの自動化ではなく、現場の仕入・売価・棚札・販売・利益まで同じデータでつなぎます。</p>
+        </div>
+        <div class="pain-grid">
+          <article class="card">
+            <div class="card-body">
+              <span class="badge">現状</span>
+              <h3>レシート明細の手入力が重い</h3>
+              <p>毎日大量に仕入れるほど、商品名、単価、数量の入力ミスや確認待ちが増えます。</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-body">
+              <span class="badge">現状</span>
+              <h3>仕入値が変わると売価判断が遅い</h3>
+              <p>同じ商品でも日によって原価が違うため、利益率を守った価格設定が難しくなります。</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-body">
+              <span class="badge">現状</span>
+              <h3>明日買うものが経験頼りになる</h3>
+              <p>販売数量、在庫、地域イベント、天気が別々だと、欠品と余剰在庫の判断が遅れます。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow" class="band alt">
+      <div class="section-inner">
+        <div class="split">
+          <div>
+            <div class="kicker">DAILY OPERATION</div>
+            <p class="large-copy">閉店後に悩むのではなく、売れた瞬間から利益と在庫が更新される。</p>
+            <p class="body-copy">
+              仕入レシート、販売数量、値札、発注リストを別々に管理するのではなく、日々の現場作業の流れに沿って自動化します。
+            </p>
+            <div class="check-list">
+              <div class="check">OCR対応レシートスキャナーで読み取り、結果を人が確認して仕入ロットとして登録。</div>
+              <div class="check">小分け販売の商品は、親商品から販売SKUへ原価を配賦。</div>
+              <div class="check">売価を確定したら、棚札・値札・バーコードをプリンターで発行。</div>
+              <div class="check">POS販売数を取り込み、古いロットから順番に在庫と原価を消し込み。</div>
+            </div>
+          </div>
+          <figure class="photo">
+            <img src="assets/ocr-receipt-scanner-printer.png" alt="OCR対応レシートスキャナーで仕入明細を読み取り、ラベルプリンターで値札を出力する店舗バックオフィスの様子">
+          </figure>
+        </div>
+        <div class="workflow">
+          <div class="workflow-step">
+            <span class="step-num">1</span>
+            <strong>仕入レシートをOCR読取</strong>
+            <span>OCR対応レシートスキャナー、複合機、レシートリーダーで明細を取り込みます。</span>
+          </div>
+          <div class="workflow-step">
+            <span class="step-num">2</span>
+            <strong>仕入ロットを登録</strong>
+            <span>商品、数量、単価、税区分、仕入日、賞味期限を履歴化します。</span>
+          </div>
+          <div class="workflow-step">
+            <span class="step-num">3</span>
+            <strong>売価と値札を作成</strong>
+            <span>利益設定を守る売価候補を出し、棚札やバーコードを印刷します。</span>
+          </div>
+          <div class="workflow-step">
+            <span class="step-num">4</span>
+            <strong>販売数量を取得</strong>
+            <span>POSやCSVから販売数と実売価格を取り込みます。</span>
+          </div>
+          <div class="workflow-step">
+            <span class="step-num">5</span>
+            <strong>翌日仕入を提案</strong>
+            <span>在庫、販売ペース、地域需要から買うものをリスト化します。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="section-inner">
+        <div class="section-head">
+          <h2>現場で使う出力まで作るから、運用に乗せやすい</h2>
+          <p class="section-note">画面を見るだけで終わらせず、値札、作業指示、仕入リストまで出力します。</p>
+        </div>
+        <div class="feature-grid">
+          <article class="card">
+            <img src="assets/price-label-printer.png" alt="価格ラベルプリンターで店頭値札を印刷して貼る様子">
+            <div class="card-body">
+              <span class="badge">PRICE LABEL</span>
+              <h3>値札・棚札・バーコード印刷</h3>
+              <p>おすすめ売価を確定したら、商品名、容量、税込価格、バーコード、値下げラベルをまとめて印刷できます。</p>
+            </div>
+          </article>
+          <article class="card">
+            <img src="assets/profit-dashboard-review.png" alt="店舗スタッフが利益管理ダッシュボードを見ながら仕入を確認する様子">
+            <div class="card-body">
+              <span class="badge">DASHBOARD</span>
+              <h3>日次の粗利と在庫を即確認</h3>
+              <p>売上、粗利率、商品別利益、欠品リスク、廃棄候補、翌日仕入をひとつの画面に集約します。</p>
+            </div>
+          </article>
+          <article class="card">
+            <img src="assets/neighborhood-event-demand.png" alt="近隣イベントや天気を見ながら需要を予測する店舗の様子">
+            <div class="card-body">
+              <span class="badge">LOCAL DEMAND</span>
+              <h3>地域イベントを仕入に反映</h3>
+              <p>学校行事、祭り、商業施設イベント、天気、SNSの話題量を毎日巡回し、需要増を仕入数へ反映します。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band alt">
+      <div class="section-inner">
+        <div class="system-map">
+          <div>
+            <div class="kicker">SYSTEM IMAGE</div>
+            <p class="large-copy">レシート、POS、プリンター、AI巡回をつなぐ店舗専用の業務基盤。</p>
+            <p class="body-copy">
+              既存POSを無理に置き換えず、CSV/API連携から始められます。初期は人の確認を残し、精度が出たところから自動化の範囲を広げます。
+            </p>
+          </div>
+          <figure class="system-visual">
+            <img src="assets/stockmart-automation-illustration.png" alt="レシート、OCR、商品マスタ、POS、在庫、地域需要AIが連動するシステム図">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="price" class="band">
+      <div class="section-inner">
+        <div class="section-head">
+          <h2>利益率を守りながら、売れそうな価格を自動提案</h2>
+          <p class="section-note">仕入値が変わっても、利益設定を割らない範囲で198円、298円のような価格候補を出します。</p>
+        </div>
+        <div class="price-tool">
+          <div class="tool-panel">
+            <h3>売価シミュレーション</h3>
+            <div class="form">
+              <label>
+                仕入原価
+                <input id="cost" type="number" min="1" step="1" value="150">
+              </label>
+              <label>
+                必要な利益設定
+                <select id="profit">
+                  <option value="10">10%</option>
+                  <option value="15">15%</option>
+                  <option value="20" selected>20%</option>
+                  <option value="25">25%</option>
+                  <option value="30">30%</option>
+                  <option value="40">40%</option>
+                </select>
+              </label>
+              <label>
+                価格ルール
+                <select id="mode">
+                  <option value="charm" selected>売れ筋価格へ丸める</option>
+                  <option value="round10">10円単位</option>
+                  <option value="round50">50円単位</option>
+                  <option value="round100">100円単位</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <div class="metrics" aria-live="polite">
+            <div class="metric">
+              <span>下限売価</span>
+              <strong id="minimumPrice">180円</strong>
+              <small>原価に必要利益を乗せた最低ライン。</small>
+            </div>
+            <div class="metric">
+              <span>おすすめ売価</span>
+              <strong id="suggestedPrice">198円</strong>
+              <small>利益率を割らず、買いやすい価格へ調整。</small>
+            </div>
+            <div class="metric">
+              <span>想定粗利</span>
+              <strong id="grossProfit">48円</strong>
+              <small id="grossMargin">売価ベース粗利率 24.2%</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="fifo" class="band alt">
+      <div class="section-inner">
+        <div class="section-head">
+          <h2>仕入値と売値が毎日変わっても、ところてん方式で利益を追える</h2>
+          <p class="section-note">販売時点の売価と、古い仕入ロットから順番に消し込んだ原価を結びます。</p>
+        </div>
+        <div class="fifo-layout">
+          <div class="table-card">
+            <h3>仕入ロット</h3>
+            <div class="row"><span>6/1</span><span>9個入りパック</span><span>原価150円</span></div>
+            <div class="row"><span>6/2</span><span>9個入りパック</span><span>原価165円</span></div>
+            <div class="row"><span>6/3</span><span>9個入りパック</span><span>原価158円</span></div>
+          </div>
+          <div class="fifo-center">
+            <span>古い在庫から順番に原価を消し込み</span>
+          </div>
+          <div class="table-card">
+            <h3>販売明細と粗利</h3>
+            <div class="row"><span>6/3</span><span>1個販売</span><span>売価198円</span></div>
+            <div class="row"><span>6/3</span><span>1個販売</span><span>売価218円</span></div>
+            <div class="row"><span>結果</span><span>該当原価と照合</span><span>粗利表示</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ai" class="band dark">
+      <div class="section-inner">
+        <div class="ai-panel">
+          <figure class="photo">
+            <img src="assets/neighborhood-event-demand.png" alt="地域イベントや天気情報をもとに仕入需要を予測するイメージ">
+          </figure>
+          <div>
+            <div class="kicker">AI DEMAND FORECAST</div>
+            <p class="large-copy">周辺の予定を毎日巡回し、明日の仕入数に反映する。</p>
+            <p class="body-copy">
+              SNSだけに頼らず、自治体、学校、商業施設、駅周辺イベント、天気、祝日、過去販売実績を組み合わせます。運動会なら飲料・菓子・紙皿、雨なら冷蔵品や惣菜の売れ方など、商品カテゴリ別に補正します。
+            </p>
+            <div class="demand-tags">
+              <span class="tag">運動会</span>
+              <span class="tag">祭り</span>
+              <span class="tag">花火</span>
+              <span class="tag">商業施設イベント</span>
+              <span class="tag">雨天</span>
+              <span class="tag">気温上昇</span>
+              <span class="tag">SNS話題量</span>
+              <span class="tag">販売実績</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="build" class="band">
+      <div class="section-inner">
+        <div class="section-head">
+          <h2>初期開発は、現場で効果が出る範囲から始める</h2>
+          <p class="section-note">いきなり全自動にせず、実レシートとPOSデータで精度を見ながら段階的に開発します。</p>
+        </div>
+        <div class="roadmap-grid">
+          <div class="roadmap-item">
+            <strong>1. OCR検証</strong>
+            <span>実レシート30枚程度で、商品名、数量、単価、税区分の読取精度を確認。</span>
+          </div>
+          <div class="roadmap-item">
+            <strong>2. 商品マスタ作成</strong>
+            <span>仕入商品、販売SKU、小分け数、包材費、賞味期限、カテゴリを整備。</span>
+          </div>
+          <div class="roadmap-item">
+            <strong>3. POS連携</strong>
+            <span>スマレジAPI、AirレジCSV、Squareなど既存運用に合わせて販売数を取得。</span>
+          </div>
+          <div class="roadmap-item">
+            <strong>4. 発注AI</strong>
+            <span>販売実績、在庫、曜日、天気、地域イベントを使って翌日仕入を提案。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band alt">
+      <div class="section-inner">
+        <div class="section-head">
+          <h2>受託開発で納品できる主な機能</h2>
+          <p class="section-note">経理処理だけでなく、現場オペレーションに必要な画面と出力まで含めます。</p>
+        </div>
+        <div class="deliverables">
+          <div class="deliverable">
+            <strong>レシート取込・確認画面</strong>
+            <p>OCR機器取込、読取結果、修正、仕入ロット登録、レシート画像保管。</p>
+          </div>
+          <div class="deliverable">
+            <strong>小分け原価・売価管理</strong>
+            <p>親商品から販売SKUへ原価配賦し、利益率を守る売価候補を自動計算。</p>
+          </div>
+          <div class="deliverable">
+            <strong>値札・作業指示・仕入リスト出力</strong>
+            <p>価格ラベル、バーコード、棚札、小分け作業表、翌日仕入リストを印刷。</p>
+          </div>
+          <div class="deliverable">
+            <strong>利益ダッシュボード</strong>
+            <p>日次売上、粗利、商品別利益、在庫、欠品リスク、廃棄候補を表示。</p>
+          </div>
+          <div class="deliverable">
+            <strong>FIFO在庫・粗利計算</strong>
+            <p>仕入ロットを古い順に消し込み、販売価格と原価を結びつけて利益を算出。</p>
+          </div>
+          <div class="deliverable">
+            <strong>地域需要AI巡回</strong>
+            <p>周辺イベント、SNS、天気、販売実績を毎日確認し、仕入数の補正案を作成。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="section-inner">
+        <h2>まずは実レシートとPOSデータで、どこまで自動化できるかを見える化します。</h2>
+        <p>
+          最初の提案は、実データを使ったOCR精度検証、商品マスタ設計、POS連携方式、売価計算ルール、翌日仕入リストのサンプル作成まで。ここまで出せると、開発受託の範囲と費用感を具体化できます。
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="#workflow">導入後の流れを確認</a>
+          <a class="button secondary" href="#price">売価計算を見る</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    コストコ再販店向け 仕入・売価・利益管理システム 提案LP
+  </footer>
+
+  <script>
+    const charmPrices = [
+      98, 128, 148, 158, 168, 178, 198, 218, 238, 248, 268, 298,
+      328, 348, 378, 398, 428, 448, 478, 498, 548, 598, 648, 698,
+      748, 798, 848, 898, 980, 998, 1080, 1180, 1280, 1380, 1480,
+      1580, 1680, 1780, 1880, 1980, 2180, 2380, 2480, 2680, 2980
+    ];
+
+    const costInput = document.getElementById("cost");
+    const profitInput = document.getElementById("profit");
+    const modeInput = document.getElementById("mode");
+    const minimumPrice = document.getElementById("minimumPrice");
+    const suggestedPrice = document.getElementById("suggestedPrice");
+    const grossProfit = document.getElementById("grossProfit");
+    const grossMargin = document.getElementById("grossMargin");
+
+    function ceilTo(value, unit) {
+      return Math.ceil(value / unit) * unit;
+    }
+
+    function suggestPrice(minimum, mode) {
+      if (mode === "round10") return ceilTo(minimum, 10);
+      if (mode === "round50") return ceilTo(minimum, 50);
+      if (mode === "round100") return ceilTo(minimum, 100);
+
+      const charm = charmPrices.find((price) => price >= minimum);
+      if (charm) return charm;
+      return ceilTo(minimum, 100);
+    }
+
+    function yen(value) {
+      return `${Math.round(value).toLocaleString("ja-JP")}円`;
+    }
+
+    function updatePrice() {
+      const cost = Math.max(1, Number(costInput.value || 0));
+      const profitRate = Number(profitInput.value || 0) / 100;
+      const minimum = Math.ceil(cost * (1 + profitRate));
+      const suggested = suggestPrice(minimum, modeInput.value);
+      const profit = suggested - cost;
+      const margin = suggested > 0 ? (profit / suggested) * 100 : 0;
+
+      minimumPrice.textContent = yen(minimum);
+      suggestedPrice.textContent = yen(suggested);
+      grossProfit.textContent = yen(profit);
+      grossMargin.textContent = `売価ベース粗利率 ${margin.toFixed(1)}%`;
+    }
+
+    [costInput, profitInput, modeInput].forEach((node) => {
+      node.addEventListener("input", updatePrice);
+      node.addEventListener("change", updatePrice);
+    });
+
+    updatePrice();
+  </script>
+</body>
+</html>
