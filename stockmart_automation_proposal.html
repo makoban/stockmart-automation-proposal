@@ -36,6 +36,8 @@
       background: var(--paper);
       font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", "YuGothic", "Noto Sans JP", sans-serif;
       line-height: 1.7;
+      line-break: strict;
+      word-break: auto-phrase;
     }
 
     img {
@@ -90,6 +92,7 @@
     .brand {
       font-size: 15px;
       font-weight: 800;
+      white-space: nowrap;
     }
 
     .nav-links {
@@ -99,6 +102,46 @@
       color: rgba(255, 255, 255, 0.82);
       font-size: 13px;
       font-weight: 700;
+    }
+
+    .nav-links a,
+    .button,
+    .badge,
+    .tag,
+    .metric span,
+    .table-card h3,
+    .deliverable strong {
+      white-space: nowrap;
+    }
+
+    h1,
+    h2,
+    h3,
+    .large-copy,
+    .hero-lead,
+    .section-note,
+    .body-copy,
+    .proof span,
+    .workflow-step span,
+    .card p,
+    .roadmap-item span,
+    .deliverable p,
+    .cta p {
+      line-break: strict;
+      overflow-wrap: normal;
+      text-wrap: pretty;
+      word-break: auto-phrase;
+    }
+
+    h1,
+    h2,
+    .large-copy {
+      text-wrap: balance;
+    }
+
+    .chunk {
+      display: inline-block;
+      max-width: 100%;
     }
 
     .eyebrow {
@@ -538,12 +581,21 @@
 
     .row {
       display: grid;
-      grid-template-columns: 76px 1fr 88px;
+      grid-template-columns: 76px minmax(0, 1fr) max-content;
       gap: 10px;
       padding: 11px 0;
       border-top: 1px solid var(--line);
       color: var(--muted);
       font-size: 13px;
+    }
+
+    .row span {
+      min-width: 0;
+    }
+
+    .row span:first-child,
+    .row span:last-child {
+      white-space: nowrap;
     }
 
     .row:first-of-type {
@@ -813,7 +865,7 @@
     </nav>
     <div class="hero-inner">
       <div class="eyebrow">コストコ再販店・小分け販売向け</div>
-      <h1>仕入れた瞬間から、明日買うものまで自動で見える店舗管理システム</h1>
+      <h1><span class="chunk">仕入れた瞬間から、</span><span class="chunk">明日買うものまで</span><span class="chunk">自動で見える</span><span class="chunk">店舗管理システム</span></h1>
       <p class="hero-lead">
         OCRレシート読取、ロット別原価、小分けSKU、売価提案、値札印刷、POS販売数、地域イベント予測をひとつにつなぎ、毎日の仕入判断と利益確認を速くします。
       </p>
@@ -824,19 +876,19 @@
       <div class="hero-proof">
         <div class="proof">
           <strong>OCR読取</strong>
-          <span>レシートを機器で連続読取し、明細入力を減らす。</span>
+          <span><span class="chunk">レシートを機器で連続読取し、</span><span class="chunk">明細入力を減らす。</span></span>
         </div>
         <div class="proof">
           <strong>売価</strong>
-          <span>利益率を守ったうえで、売れやすい価格を提案。</span>
+          <span><span class="chunk">利益率を守ったうえで、</span><span class="chunk">売れやすい価格を提案。</span></span>
         </div>
         <div class="proof">
           <strong>利益</strong>
-          <span>仕入値と売値が日々変わってもロット単位で粗利確認。</span>
+          <span><span class="chunk">仕入値と売値が日々変わっても、</span><span class="chunk">ロット単位で粗利確認。</span></span>
         </div>
         <div class="proof">
           <strong>発注</strong>
-          <span>在庫、販売数、地域需要から翌日の仕入リストを作る。</span>
+          <span><span class="chunk">在庫、販売数、地域需要から</span><span class="chunk">翌日の仕入リストを作る。</span></span>
         </div>
       </div>
     </div>
@@ -846,28 +898,28 @@
     <section class="band">
       <div class="section-inner">
         <div class="section-head">
-          <h2>今の手作業を、店長が毎日使える仕組みに変える</h2>
+          <h2><span class="chunk">今の手作業を、</span><span class="chunk">店長が毎日使える</span><span class="chunk">仕組みに変える</span></h2>
           <p class="section-note">経理だけの自動化ではなく、現場の仕入・売価・棚札・販売・利益まで同じデータでつなぎます。</p>
         </div>
         <div class="pain-grid">
           <article class="card">
             <div class="card-body">
               <span class="badge">現状</span>
-              <h3>レシート明細の手入力が重い</h3>
+              <h3><span class="chunk">レシート明細の</span><span class="chunk">手入力が重い</span></h3>
               <p>毎日大量に仕入れるほど、商品名、単価、数量の入力ミスや確認待ちが増えます。</p>
             </div>
           </article>
           <article class="card">
             <div class="card-body">
               <span class="badge">現状</span>
-              <h3>仕入値が変わると売価判断が遅い</h3>
+              <h3><span class="chunk">仕入値が変わると</span><span class="chunk">売価判断が遅い</span></h3>
               <p>同じ商品でも日によって原価が違うため、利益率を守った価格設定が難しくなります。</p>
             </div>
           </article>
           <article class="card">
             <div class="card-body">
               <span class="badge">現状</span>
-              <h3>明日買うものが経験頼りになる</h3>
+              <h3><span class="chunk">明日買うものが</span><span class="chunk">経験頼りになる</span></h3>
               <p>販売数量、在庫、地域イベント、天気が別々だと、欠品と余剰在庫の判断が遅れます。</p>
             </div>
           </article>
@@ -880,7 +932,7 @@
         <div class="split">
           <div>
             <div class="kicker">DAILY OPERATION</div>
-            <p class="large-copy">閉店後に悩むのではなく、売れた瞬間から利益と在庫が更新される。</p>
+            <p class="large-copy"><span class="chunk">閉店後に悩むのではなく、</span><span class="chunk">売れた瞬間から</span><span class="chunk">利益と在庫が更新される。</span></p>
             <p class="body-copy">
               仕入レシート、販売数量、値札、発注リストを別々に管理するのではなく、日々の現場作業の流れに沿って自動化します。
             </p>
@@ -898,7 +950,7 @@
         <div class="workflow">
           <div class="workflow-step">
             <span class="step-num">1</span>
-            <strong>仕入レシートをOCR読取</strong>
+            <strong><span class="chunk">仕入レシートを</span><span class="chunk">OCR読取</span></strong>
             <span>OCR対応レシートスキャナー、複合機、レシートリーダーで明細を取り込みます。</span>
           </div>
           <div class="workflow-step">
@@ -908,17 +960,17 @@
           </div>
           <div class="workflow-step">
             <span class="step-num">3</span>
-            <strong>売価と値札を作成</strong>
+            <strong><span class="chunk">売価と値札を</span><span class="chunk">作成</span></strong>
             <span>利益設定を守る売価候補を出し、棚札やバーコードを印刷します。</span>
           </div>
           <div class="workflow-step">
             <span class="step-num">4</span>
-            <strong>販売数量を取得</strong>
+            <strong><span class="chunk">販売数量を</span><span class="chunk">取得</span></strong>
             <span>POSやCSVから販売数と実売価格を取り込みます。</span>
           </div>
           <div class="workflow-step">
             <span class="step-num">5</span>
-            <strong>翌日仕入を提案</strong>
+            <strong><span class="chunk">翌日仕入を</span><span class="chunk">提案</span></strong>
             <span>在庫、販売ペース、地域需要から買うものをリスト化します。</span>
           </div>
         </div>
@@ -928,7 +980,7 @@
     <section class="band">
       <div class="section-inner">
         <div class="section-head">
-          <h2>現場で使う出力まで作るから、運用に乗せやすい</h2>
+          <h2><span class="chunk">現場で使う出力まで</span><span class="chunk">作るから、</span><span class="chunk">運用に乗せやすい</span></h2>
           <p class="section-note">画面を見るだけで終わらせず、値札、作業指示、仕入リストまで出力します。</p>
         </div>
         <div class="feature-grid">
@@ -936,7 +988,7 @@
             <img src="assets/price-label-printer.png" alt="価格ラベルプリンターで店頭値札を印刷して貼る様子">
             <div class="card-body">
               <span class="badge">PRICE LABEL</span>
-              <h3>値札・棚札・バーコード印刷</h3>
+              <h3><span class="chunk">値札・棚札・</span><span class="chunk">バーコード印刷</span></h3>
               <p>おすすめ売価を確定したら、商品名、容量、税込価格、バーコード、値下げラベルをまとめて印刷できます。</p>
             </div>
           </article>
@@ -944,7 +996,7 @@
             <img src="assets/profit-dashboard-review.png" alt="店舗スタッフが利益管理ダッシュボードを見ながら仕入を確認する様子">
             <div class="card-body">
               <span class="badge">DASHBOARD</span>
-              <h3>日次の粗利と在庫を即確認</h3>
+              <h3><span class="chunk">日次の粗利と在庫を</span><span class="chunk">即確認</span></h3>
               <p>売上、粗利率、商品別利益、欠品リスク、廃棄候補、翌日仕入をひとつの画面に集約します。</p>
             </div>
           </article>
@@ -952,7 +1004,7 @@
             <img src="assets/neighborhood-event-demand.png" alt="近隣イベントや天気を見ながら需要を予測する店舗の様子">
             <div class="card-body">
               <span class="badge">LOCAL DEMAND</span>
-              <h3>地域イベントを仕入に反映</h3>
+              <h3><span class="chunk">地域イベントを</span><span class="chunk">仕入に反映</span></h3>
               <p>学校行事、祭り、商業施設イベント、天気、SNSの話題量を毎日巡回し、需要増を仕入数へ反映します。</p>
             </div>
           </article>
@@ -965,7 +1017,7 @@
         <div class="system-map">
           <div>
             <div class="kicker">SYSTEM IMAGE</div>
-            <p class="large-copy">レシート、POS、プリンター、AI巡回をつなぐ店舗専用の業務基盤。</p>
+            <p class="large-copy"><span class="chunk">レシート、POS、</span><span class="chunk">プリンター、AI巡回を</span><span class="chunk">つなぐ店舗専用の</span><span class="chunk">業務基盤。</span></p>
             <p class="body-copy">
               既存POSを無理に置き換えず、CSV/API連携から始められます。初期は人の確認を残し、精度が出たところから自動化の範囲を広げます。
             </p>
@@ -980,12 +1032,12 @@
     <section id="price" class="band">
       <div class="section-inner">
         <div class="section-head">
-          <h2>利益率を守りながら、売れそうな価格を自動提案</h2>
+          <h2><span class="chunk">利益率を守りながら、</span><span class="chunk">売れそうな価格を</span><span class="chunk">自動提案</span></h2>
           <p class="section-note">仕入値が変わっても、利益設定を割らない範囲で198円、298円のような価格候補を出します。</p>
         </div>
         <div class="price-tool">
           <div class="tool-panel">
-            <h3>売価シミュレーション</h3>
+            <h3><span class="chunk">売価</span><span class="chunk">シミュレーション</span></h3>
             <div class="form">
               <label>
                 仕入原価
@@ -1037,7 +1089,7 @@
     <section id="fifo" class="band alt">
       <div class="section-inner">
         <div class="section-head">
-          <h2>仕入値と売値が毎日変わっても、ところてん方式で利益を追える</h2>
+          <h2><span class="chunk">仕入値と売値が</span><span class="chunk">毎日変わっても、</span><span class="chunk">ところてん方式で</span><span class="chunk">利益を追える</span></h2>
           <p class="section-note">販売時点の売価と、古い仕入ロットから順番に消し込んだ原価を結びます。</p>
         </div>
         <div class="fifo-layout">
@@ -1068,7 +1120,7 @@
           </figure>
           <div>
             <div class="kicker">AI DEMAND FORECAST</div>
-            <p class="large-copy">周辺の予定を毎日巡回し、明日の仕入数に反映する。</p>
+            <p class="large-copy"><span class="chunk">周辺の予定を毎日巡回し、</span><span class="chunk">明日の仕入数に</span><span class="chunk">反映する。</span></p>
             <p class="body-copy">
               SNSだけに頼らず、自治体、学校、商業施設、駅周辺イベント、天気、祝日、過去販売実績を組み合わせます。運動会なら飲料・菓子・紙皿、雨なら冷蔵品や惣菜の売れ方など、商品カテゴリ別に補正します。
             </p>
@@ -1090,7 +1142,7 @@
     <section id="build" class="band">
       <div class="section-inner">
         <div class="section-head">
-          <h2>初期開発は、現場で効果が出る範囲から始める</h2>
+          <h2><span class="chunk">初期開発は、</span><span class="chunk">現場で効果が出る</span><span class="chunk">範囲から始める</span></h2>
           <p class="section-note">いきなり全自動にせず、実レシートとPOSデータで精度を見ながら段階的に開発します。</p>
         </div>
         <div class="roadmap-grid">
@@ -1117,7 +1169,7 @@
     <section class="band alt">
       <div class="section-inner">
         <div class="section-head">
-          <h2>受託開発で納品できる主な機能</h2>
+          <h2><span class="chunk">受託開発で納品できる</span><span class="chunk">主な機能</span></h2>
           <p class="section-note">経理処理だけでなく、現場オペレーションに必要な画面と出力まで含めます。</p>
         </div>
         <div class="deliverables">
@@ -1151,7 +1203,7 @@
 
     <section class="cta">
       <div class="section-inner">
-        <h2>まずは実レシートとPOSデータで、どこまで自動化できるかを見える化します。</h2>
+        <h2><span class="chunk">まずは実レシートと</span><span class="chunk">POSデータで、</span><span class="chunk">どこまで自動化できるかを</span><span class="chunk">見える化します。</span></h2>
         <p>
           最初の提案は、実データを使ったOCR精度検証、商品マスタ設計、POS連携方式、売価計算ルール、翌日仕入リストのサンプル作成まで。ここまで出せると、開発受託の範囲と費用感を具体化できます。
         </p>
